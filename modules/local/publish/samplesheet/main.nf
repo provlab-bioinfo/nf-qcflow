@@ -1,7 +1,6 @@
 // Process to generate sample sheet
 process PUBLISH_SAMPLESHEET {
 
-
     input:
     val short_reads_list
     val long_reads_list
@@ -13,7 +12,8 @@ process PUBLISH_SAMPLESHEET {
     def short_reads_map = [:]
     def long_reads_map = [:]
     def prefix = task.ext.prefix ?: ""
-    outdir_abs_path = file(params.outdir).toAbsolutePath().toString() + "/qc"
+    def outdir_abs_path = file(params.outdir).toAbsolutePath().toString() + "/qc"
+
     // Parse short reads
     if (short_reads_list && short_reads_list instanceof List) {
         short_reads_list.each { item ->
@@ -69,14 +69,13 @@ process PUBLISH_SAMPLESHEET {
         def fastq_2 = short_data?.fastq_2 ?: "NA"
         def fastq_long = long_data?.fastq_long ?: "NA"
 
-
         def output_fastq_1 = (fastq_1 != 'NA') ? "${outdir_abs_path}/${fastq_1}" : 'NA'
         def output_fastq_2 = (fastq_2 != 'NA') ? "${outdir_abs_path}/${fastq_2}" : 'NA'
         def output_fastq_long = (fastq_long != 'NA') ? "${outdir_abs_path}/${fastq_long}" : 'NA'
         rows << "${sample_id},${output_fastq_1},${output_fastq_2},${output_fastq_long}"
     }
 
-    // Write samplesheet to output
+    // Write samplesheet to output with trailing newline
     def samplesheet = task.workDir.resolve("${prefix}samplesheet.csv")
-    samplesheet.text = rows.join('\n')
+    samplesheet.text = rows.join('\n') + '\n'
 }
