@@ -146,6 +146,20 @@ def main():
         report["dehosted_pct_of_trimmed"].round(1)
     )
 
+    report["dehosted_pct_of_input"] = (
+            report["dehosted_num_reads"]
+            / report["input_num_reads"]
+            * 100
+        )
+
+    # Round percentages and average lengths
+    report["trimmed_pct"] = report["trimmed_pct"].round(1)
+    report["dehosted_pct_of_trimmed"] = (
+        report["dehosted_pct_of_trimmed"].round(1)
+    )
+    report["dehosted_pct_of_input"] = (
+        report["dehosted_pct_of_input"].round(1)
+    )
 
     report["input_avg_len"] = report["input_avg_len"].round(1)
     report["trimmed_avg_len"] = report["trimmed_avg_len"].round(1)
@@ -160,14 +174,14 @@ def main():
             "input_num_reads",
             "input_total_bases",
             "input_avg_len",
-            "trimmed_num_reads",
-            "trimmed_total_bases",
-            "trimmed_avg_len",
-            "trimmed_pct",
+            # "trimmed_num_reads",
+            # "trimmed_total_bases",
+            # "trimmed_avg_len",
+            # "trimmed_pct",
             "dehosted_num_reads",
             "dehosted_total_bases",
             "dehosted_avg_len",
-            "dehosted_pct_of_trimmed"
+            "dehosted_pct_of_input"
         ]
     ]
 
